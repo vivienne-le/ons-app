@@ -1,6 +1,6 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { Check, ChevronRight, Globe, MapPin, MessageCircle, Plus } from 'lucide-react'
-import { BadgeIcon, StickerTag } from '../components/Badges'
+import { BadgeIcon, StickerTag, badges } from '../components/Badges'
 import { RowCard } from '../components/Cards'
 import { OrgLogo } from '../components/OrgLogo'
 import { Flower } from '../components/Flower'
