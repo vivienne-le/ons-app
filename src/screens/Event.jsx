@@ -1,7 +1,7 @@
 import { CvdHeart } from '../components/OrgLogo'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { BadgeCheck, Check, ChevronRight, Globe, Heart, LoaderCircle, Send, Share2, Users, X } from 'lucide-react'
+import { BadgeCheck, Check, ChevronRight, Globe, Heart, Send, Share2, Users, X } from 'lucide-react'
 import { Flower } from '../components/Flower'
 import { Icon } from '../components/Icon'
 import { Avatar, AvatarStack, Img } from '../components/Img'

@@ -3,8 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { Camera, Check, ChevronRight, CircleHelp, Clock, Heart, Info, Mail, ListChecks, Lock, MapPin as PinIcon, Minus, Pencil, Plus, Search as SearchIcon, Trash2, X } from 'lucide-react'
 import { Flower } from '../components/Flower'
 import { MonthCalendar, dayKey } from '../components/MonthCalendar'
-import { CvdBadge, OrgLogo } from '../components/OrgLogo'
-import { organisations } from '../data/events'
+import { CvdBadge } from '../components/OrgLogo'
 import { Icon } from '../components/Icon'
 import { Avatar } from '../components/Img'
 import { BackButton, Progress, Screen, WhenWhere } from '../components/UI'
@@ -1390,7 +1389,6 @@ export function PostSent() {
     }, 4000)
     return () => clearTimeout(timer)
   }, [post?.id])
-  const cvd = organisations.find((o) => o.id === 'cvd')
   const steps = [
     { key: 'sentStepSent', sub: post ? `${post.title} · ${t('today')}` : t('today'), state: 'done' },
     { key: 'sentStepCheck', sub: t('sentStepCheckSub'), state: 'now' },

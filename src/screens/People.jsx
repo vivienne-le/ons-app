@@ -1,11 +1,11 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom'
-import { Check, ChevronRight, Globe, MapPin, MessageCircle, Plus, Users } from 'lucide-react'
-import { BadgeIcon, BadgeRow, StickerTag, badges } from '../components/Badges'
+import { Check, ChevronRight, Globe, MapPin, MessageCircle, Plus } from 'lucide-react'
+import { BadgeIcon, StickerTag } from '../components/Badges'
 import { RowCard } from '../components/Cards'
 import { OrgLogo } from '../components/OrgLogo'
 import { Flower } from '../components/Flower'
 import { Avatar, Img } from '../components/Img'
-import { BackButton, NavBar, Screen } from '../components/UI'
+import { BackButton, Screen } from '../components/UI'
 import { byId, organisations } from '../data/events'
 import { hostedBy, orgInfo, orgsOfHost, profileLink, profiles } from '../data/people'
 import { useI18n } from '../i18n/index'
@@ -87,15 +87,6 @@ export function PersonRow({ p: person, right, sub }) {
       {right}
     </div>
   )
-}
-export function personBadges(person, hostingCount) {
-  const attended = (2026 - person.since) * 5 + 1
-  const result = [
-    attended >= 25 ? 'localLegend' : attended >= 10 ? 'familiarFace' : attended >= 5 ? 'regular' : 'firstStep',
-  ]
-  hostingCount && result.unshift(hostingCount * 4 >= 5 ? 'hostFive' : 'firstHost', 'verifiedHost')
-  person.interests.length >= 3 && result.push('explorer')
-  return result
 }
 // Host details shown on a host's profile (demo data, Noon as in the Figma design)
 export const hostInfo = {

@@ -8,8 +8,7 @@ import {
   Footprints,
   Heart,
   House,
-  Lock as LockIcon,
-  MessageCircle,
+  Lock as MessageCircle,
   PartyPopper,
   Repeat,
   Smile,
@@ -172,30 +171,6 @@ export function useStats() {
 }
 export const badgeName = (id) => `badge_${id}`
 export const badgeDesc = (id) => `badgeD_${id}`
-export const shapeOf = {
-  firstStep: 'postmark',
-  regular: 'scallopRect',
-  familiarFace: 'oval',
-  localLegend: 'burst',
-  loyal: 'ticket',
-  explorer: 'ring',
-  goodNeighbour: 'heart',
-  chatty: 'cloud',
-  firstHost: 'flower',
-  hostFive: 'seal',
-  builder: 'burst',
-  welcomer: 'heart',
-  fullHouse: 'ticket',
-  verifiedHost: 'postmark',
-}
-export const inkOf = {
-  lime: '#3F8A3A',
-  turq: '#1E8BA3',
-  pink: '#C8449A',
-  orange: '#E05424',
-  lav: '#5A5FC4',
-}
-export const solidShapes = ['heart', 'flower', 'seal']
 export const scallopRect = (x, y, w, h, r) => {
   let d = `M ${x} ${y}`
   const cols = Math.round(w / (2 * r))
@@ -206,16 +181,6 @@ export const scallopRect = (x, y, w, h, r) => {
   for (let k = 0; k < rows; k++) d += ` a ${r} ${stepY / 2} 0 0 1 0 ${stepY}`
   for (let k = 0; k < cols; k++) d += ` a ${stepX / 2} ${r} 0 0 1 ${-stepX} 0`
   for (let k = 0; k < rows; k++) d += ` a ${r} ${stepY / 2} 0 0 1 0 ${-stepY}`
-  return d + ' Z'
-}
-export const scallopCircle = (r, bumps, depth) => {
-  let d = ''
-  for (let e = 0; e <= bumps; e++) {
-    const f = (e / bumps) * Math.PI * 2
-    const g = 60 + r * Math.cos(f)
-    const h = 60 + r * Math.sin(f)
-    d += e === 0 ? `M ${g.toFixed(2)} ${h.toFixed(2)}` : ` A ${depth} ${depth} 0 0 1 ${g.toFixed(2)} ${h.toFixed(2)}`
-  }
   return d + ' Z'
 }
 export const burst = (points, outer, inner) =>
@@ -229,9 +194,6 @@ export const burst = (points, outer, inner) =>
       return `${(60 + f * Math.cos(g)).toFixed(2)},${(60 + f * Math.sin(g)).toFixed(2)}`
     },
   ).join(' ')
-export const HEART =
-  'M60 104 C 30 84 10 66 10 44 C 10 26 24 14 39 14 C 49 14 56 20 60 28 C 64 20 71 14 81 14 C 96 14 110 26 110 44 C 110 66 90 84 60 104 Z'
-export const TICKET = 'M14 26 H106 V50 A10 10 0 0 0 106 70 V94 H14 V70 A10 10 0 0 0 14 50 Z'
 export function StampDefs() {
   return null
 }
@@ -386,36 +348,6 @@ export function StickerSheet({ b, stats, onClose }) {
         </button>
       </div>
     </Sheet>
-  )
-}
-// Profile: the stickers you have, with a count and a link to all of them
-export function StickersPreview() {
-  const nav = useNavigate()
-  const { t } = useI18n()
-  const stats = useStats()
-  const [open, setOpen] = useState(null)
-  const earned = badges.filter((b) => stats[b.stat] >= b.goal)
-  return (
-    <section>
-      <div className="section-head">
-        <h2 className="h2">{t('badgesTitle')}</h2>
-        <span className="row" style={{ gap: 10 }}>
-          <span className="eyebrow">{t('nOfM', { n: earned.length, m: badges.length })}</span>
-          <button className="link" onClick={() => nav('/stickers')}>
-            {t('seeAll')}
-          </button>
-        </span>
-      </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
-        {earned.slice(0, 4).map((b) => (
-          <Sticker key={b.id} b={b} stats={stats} onClick={() => setOpen(b)} />
-        ))}
-      </div>
-      <p className="small" style={{ marginTop: 10 }}>
-        {t('stickersSub')}
-      </p>
-      <StickerSheet b={open} stats={stats} onClose={() => setOpen(null)} />
-    </section>
   )
 }
 export function StickersScreen() {

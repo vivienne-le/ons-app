@@ -6,7 +6,7 @@ import { FilterSheet, filtersToParams } from '../components/Filters'
 import { Flower } from '../components/Flower'
 import { Icon } from '../components/Icon'
 import { NavBar, Screen } from '../components/UI'
-import { byId, events, forYou, invites, joinToday, organisations, popular } from '../data/events'
+import { byId, forYou, invites, joinToday, organisations, popular } from '../data/events'
 import { useI18n } from '../i18n/index'
 import { useApp } from '../state/AppState'
 export const sortKey = (id) => {

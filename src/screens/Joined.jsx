@@ -5,33 +5,6 @@ import { Screen, WhenWhere } from '../components/UI'
 import { byId } from '../data/events'
 import { useI18n } from '../i18n/index'
 import { useApp } from '../state/AppState'
-export function calendarFile(event) {
-  const [start, end] = event.time.split(' - ').map((g) => g.replace(':', '') + '00')
-  const day = `202612${String(event.date).padStart(2, '0')}`
-  const lines = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//CVD//Middelland//EN',
-    'BEGIN:VEVENT',
-    `UID:${event.id}@cvd-middelland`,
-    `DTSTART;TZID=Europe/Amsterdam:${day}T${start}`,
-    `DTEND;TZID=Europe/Amsterdam:${day}T${end}`,
-    `SUMMARY:${event.title}`,
-    `LOCATION:${event.place}, ${event.address}`,
-    `DESCRIPTION:${event.short}`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join(`\r
-`)
-  const link = document.createElement('a')
-  link.href = URL.createObjectURL(
-    new Blob([lines], {
-      type: 'text/calendar',
-    }),
-  )
-  link.download = `${event.id}.ics`
-  link.click()
-}
 export function Joined() {
   const { id = '' } = useParams()
   const raw = byId(id)

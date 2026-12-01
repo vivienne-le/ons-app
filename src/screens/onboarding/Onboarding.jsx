@@ -948,7 +948,6 @@ export function AreaStep() {
     </Screen>
   )
 }
-export const areas = ['Middelland', 'Nieuwe Westen', 'Oude Westen', 'Delfshaven', 'Cool', 'Spangen']
 export function AboutStep() {
   const nav = useNavigate()
   const { user, setUser } = useApp()

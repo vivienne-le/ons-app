@@ -6,7 +6,6 @@ import {
   Building2,
   Camera,
   Check,
-  ChevronDown,
   Search as SearchIcon,
   User,
   Users,

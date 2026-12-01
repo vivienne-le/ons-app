@@ -109,14 +109,6 @@ export function goingPeople(event) {
     .slice(0, Math.max(3, Math.min(8, event.going)))
     .map((e) => profiles[e])
 }
-export const eventsOf = (personId) =>
-  events.filter(
-    (event) =>
-      goingPeople(event).some((c) => c.id === personId) ||
-      event.comments.some((comment) => {
-        return comment.author.id === personId || comment.replies?.some((e) => e.author.id === personId)
-      }),
-  )
 export const orgInfo = {
   cvd: {
     kind: 'care',

@@ -3,12 +3,11 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-d
 import { BadgeWatcher, StampDefs, StickersScreen } from './components/Badges'
 import { EditProfileScreen } from './components/EditProfile'
 import { ToastHost } from './components/UI'
-import { BecomeHostIntro, BecomeHostOrg, BecomeHostSent } from './screens/BecomeHost'
 import { EventScreen } from './screens/Event'
 import { Home } from './screens/Home'
 import { Joined } from './screens/Joined'
 import { EventMap, MapTab } from './screens/Maps'
-import { ConnectionsScreen, OrgScreen, PersonScreen } from './screens/People'
+import { ConnectionsScreen, PersonScreen } from './screens/People'
 import { Plans } from './screens/Plans'
 import { HostLive, MyPost, PostDetails, PostPreview, PostSent, PostStart, PostWhat, PostWhen, PostWhere } from './screens/Post'
 import { Profile, SettingsScreen } from './screens/Profile'
@@ -150,6 +149,8 @@ export function AppRoutes() {
               </NeedsAccount>
             }
           />
+          {/* Not in Figma yet, so hidden for now. The screens are kept in screens/BecomeHost.jsx
+              and OrgScreen in screens/People.jsx, ready to be routed again. */}
           <Route path="/become-host" element={<Navigate to="/profile" replace />} />
           <Route path="/become-host/org" element={<Navigate to="/profile" replace />} />
           <Route path="/become-host/sent" element={<Navigate to="/profile" replace />} />
